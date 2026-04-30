@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  --color-surface: #fbfbf8;
+  --color-ink: #0f172a;
+  --color-accent: #0fd3a5;
+  --color-accent-soft: #dcfff4;
+  --color-accent-strong: #087b61;
+  --color-line: rgba(15, 23, 42, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--color-surface);
+  --color-foreground: var(--color-ink);
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-fraunces);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(15, 211, 165, 0.09), transparent 30%),
+    linear-gradient(180deg, #ffffff 0%, var(--color-surface) 48%, #f6f7f4 100%);
+  color: var(--color-ink);
+  font-family: var(--font-manrope), sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(15, 211, 165, 0.25);
+}
+
+.hero-shell {
+  position: relative;
+  overflow: clip;
+}
+
+.section-shell {
+  margin-inline: auto;
+  max-width: 80rem;
+  padding: 6rem 1.5rem 0;
+}
+
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.95rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.button-primary {
+  background: var(--color-ink);
+  color: white;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+}
+
+.button-primary:hover {
+  transform: translateY(-1px);
+  background: #111827;
+}
+
+.button-secondary {
+  border: 1px solid var(--color-line);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--color-ink);
+}
+
+.button-secondary:hover {
+  transform: translateY(-1px);
+  background: white;
+}
+
+.button-primary-dark {
+  background: white;
+  color: var(--color-ink);
+}
+
+.button-secondary-dark {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: transparent;
+  color: white;
+}
+
+.button-secondary-dark:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.input {
+  width: 100%;
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-line);
+  background: white;
+  padding: 0.95rem 1rem;
+  color: var(--color-ink);
+  outline: none;
+}
+
+.input:focus {
+  border-color: rgba(15, 211, 165, 0.55);
+  box-shadow: 0 0 0 4px rgba(15, 211, 165, 0.1);
+}
+
+.reveal-up {
+  animation: reveal-up 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .section-shell {
+    padding-top: 4rem;
+  }
+}
